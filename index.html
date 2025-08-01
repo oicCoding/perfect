@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Romantic Letter</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    #continueButton {
+      display: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      background-color: #ff6b81;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 20px;
+      opacity: 0;
+      transition: background-color 0.3s ease, opacity 1s ease;
+    }
+    #continueButton.show {
+      display: inline-block;
+      opacity: 1;
+    }
+    #continueButton:hover {
+      background-color: #ff4757;
+    }
+  </style>
+<style>
+  body {
+    overflow-x: hidden;
+  }
+
+  .fade-section .visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .fade-section .hidden {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .falling-petal {
+    position: fixed;
+    top: -50px;
+    width: 30px;
+    height: 30px;
+    background-image: url('petal-removebg-preview.png');
+    background-size: cover;
+    pointer-events: none;
+    z-index: 9999;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    0% {
+      transform: translateY(-50px) rotate(0deg);
+    }
+    100% {
+      transform: translateY(100vh) rotate(360deg);
+    }
+  }
+</style>
+</head>
+<body>
+<script>
+  // Create falling petals
+  document.addEventListener("DOMContentLoaded", function () {
+    for (let i = 0; i < 20; i++) {
+      const petal = document.createElement("div");
+      petal.classList.add("falling-petal");
+      petal.style.left = Math.random() * 100 + "vw";
+      petal.style.animationDuration = 5 + Math.random() * 5 + "s";
+      petal.style.opacity = Math.random();
+      petal.style.transform = `translateY(-50px) rotate(${Math.random() * 360}deg)`;
+      document.body.appendChild(petal);
+    }
+  });
+</script>
+  <div class="intro" id="introSection">
+    <p class="tagline" id="tagline"></p>
+    <button id="playButton">▶ Open</button>
+    <p id="introText" style="display: none">Selamat datang... ada sesuatu yang ingin kusampaikan.</p>
+    <button id="continueButton">I wrote this for a special person</button>
+  </div>
+
+  <audio id="bg-music" loop>
+    <source src="The 1975 - About You (Official).mp3" type="audio/mpeg" />
+  </audio>
+
+  <div id="mainContent" class="fade-section hidden" style="opacity: 0; transform: translateY(30px); transition: opacity 1.5s ease-out, transform 1.5s ease-out;">
+    <h1 class="hidden">ARISCA AZAHRA ANATASYA</h1>
+    <p class="hidden">Aku nggak tahu gimana cara paling tepat buat mulai tulisan ini. Tapi intinya, aku cuma pengin jujur. Bukan buat drama, bukan buat bikin kamu baper atau apa… cuma pengin ngeluarin apa yang selama ini aku simpan sendiri. Aku mikirin kamu lebih sering dari yang kamu kira. Kadang cuma sekilas, kadang lama. Kadang muncul di tengah hari tanpa alasan, kadang tiba-tiba di malam yang sepi. Bukan karena aku kurang kerjaan, tapi karena kamu memang ada di pikiran aku. Sesimpel itu.</p>
+    <p class="hidden">Aku nggak mau maksa kamu buat ngebales perasaan apa pun. Aku cuma pengin kamu tahu kalau kehadiranmu itu punya dampak. Mungkin buat kamu, kehadiranmu biasa aja. Tapi buat aku, itu bisa ngerubah suasana satu hari penuh. Aku bisa tiba-tiba semangat cuma karena liat kamu senyum, bisa lebih tenang cuma karena denger kamu cerita hal-hal kecil.</p>
+    <p class="hidden">Aku tahu, aku bukan siapa-siapa buat kamu. Aku juga tahu, mungkin ada banyak hal yang kamu pikirin sekarang selain aku. Tapi jujur aja, kadang aku pengin jadi tempat kamu pulang. Tempat kamu bisa cerita, bisa istirahat, tanpa harus pura-pura kuat.</p>
+    <p class="hidden">Aku juga sadar, semua ini belum tentu punya arah. Bisa aja perasaanku cuma berhenti sampai di sini. Tapi kalau suatu hari nanti kamu baca ini dan ngerasa yang sama… aku nggak akan ragu buat ngejaga kamu.</p>
+    <p class="hidden">Untuk sekarang, aku cuma mau bilang: terima kasih karena udah jadi seseorang yang bisa bikin aku ngerasa hangat, bahkan di hari-hari yang paling dingin. Itu saja. Nggak lebih, nggak kurang. Aku cuma mau jujur ngungkapin.</p>
+
+    <h1 class="hidden">TENTANG DIA</h1>
+    <p class="hidden">Ada seseorang yang nggak pernah sadar betapa spesial dirinya. Dia nggak pernah tahu kalau tiap kali dia ketawa, dunia rasanya ikut terang. Dia juga nggak sadar kalau saat dia cerita, aku selalu memperhatikan… bukan cuma karena ceritanya, tapi karena cara dia menyampaikannya penuh semangat, tulus, dan jujur.</p>
+    <p class="hidden">Dia bukan tipe yang suka cari perhatian. Tapi entah kenapa, perhatian orang justru datang ke dia, tanpa dia harus berusaha. Ada sesuatu dari dia yang beda. Mungkin karena dia selalu jadi dirinya sendiri, mungkin karena hatinya tulus, atau mungkin… karena dia memang sespesial itu di mataku.</p>
+    <p class="hidden">Aku suka cara dia mikir. Cara dia peduli sama hal-hal kecil. Cara dia tahan meski capek. Dan bahkan saat dia lagi sedih, dia masih bisa mikirin orang lain. Gimana mungkin aku nggak kagum?</p>
+    <p class="hidden">Tiap orang pasti punya kekurangan, termasuk dia. Tapi entah kenapa, semua itu nggak pernah bikin aku berhenti ngelihat kelebihannya. Karena menurutku, dia nggak harus sempurna buat jadi seseorang yang paling aku perhatiin.</p>
+    <p class="hidden">Dan jujur, aku nulis ini bukan buat dia baca. Tapi buat aku sendiri. Supaya aku inget, bahwa di satu waktu dalam hidupku, aku pernah suka banget sama seseorang. Seseorang yang mungkin nggak tahu… betapa berharganya dia buatku.</p>
+  <h2 class="hidden" style="text-align: center; margin-top: 40px; color: #ff5e78;">Thank You for Reading 💖</h2>
+  <p class="hidden" style="text-align: center; font-style: italic; color: #333;">Kamu adalah seseorang yang luar biasa. Aku cuma ingin kamu tahu itu.</p>
+  <p class="hidden" style="text-align: center; font-style: italic; color: #333;">- Dari seseorang yang diam-diam memperhatikanmu.</p>
+</div>
+
+  
+  
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const taglineText = "I have something to say...";
+      const taglineEl = document.getElementById("tagline");
+      let i = 0;
+      function typeTagline() {
+        if (i < taglineText.length) {
+          taglineEl.textContent += taglineText.charAt(i);
+          i++;
+          setTimeout(typeTagline, 100);
+        }
+      }
+      typeTagline();
+    });
+
+    const playButton = document.getElementById("playButton");
+    const continueButton = document.getElementById("continueButton");
+    const introText = document.getElementById("introText");
+    const mainContent = document.getElementById("mainContent");
+    const audio = document.getElementById("bg-music");
+
+    playButton.addEventListener("click", function () {
+      playButton.style.display = "none";
+      introText.style.display = "block";
+      introText.style.opacity = 0;
+      introText.style.transition = "opacity 1.5s ease";
+      setTimeout(() => introText.style.opacity = 1, 50);
+      audio.play().catch(() => {});
+
+      continueButton.classList.add("show");
+    });
+
+    continueButton.addEventListener("click", function () {
+  document.getElementById("introSection").style.display = "none";
+  mainContent.classList.remove("hidden");
+  mainContent.classList.add("fade-in");
+  requestAnimationFrame(() => {
+    mainContent.style.opacity = "1";
+    mainContent.style.transform = "translateY(0)";
+  });
+
+  const revealElements = document.querySelectorAll("#mainContent .hidden");
+  let index = 0;
+
+  function revealNextSlowly() {
+    if (index < revealElements.length) {
+      revealElements[index].classList.remove("hidden");
+      revealElements[index].classList.add("visible");
+      index++;
+      setTimeout(revealNextSlowly, 800);
+    }
+  }
+
+  revealNextSlowly();
+
+  function fastReveal() {
+    revealElements.forEach((el) => {
+      if (el.classList.contains("hidden")) {
+        el.classList.remove("hidden");
+        el.classList.add("visible");
+      }
+    });
+    
+  }
+
+  window.addEventListener("scroll", fastReveal);
+});
+    window.removeEventListener("scroll", fastReveal);
+  
+
+  window.addEventListener("scroll", fastReveal);
+;
+    window.removeEventListener("scroll", fastReveal);
+  
+
+    window.addEventListener("scroll", function () {
+      const elements = document.querySelectorAll(".hidden");
+      const windowHeight = window.innerHeight;
+      elements.forEach((el) => {
+        const position = el.getBoundingClientRect().top;
+        if (position < windowHeight - 100) {
+          el.classList.add("visible");
+          el.classList.remove("hidden");
+        }
+      });
+    });
+
+    
+  </script>
+</body>
+</html>
